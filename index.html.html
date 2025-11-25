@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFILTRIX: CODE, CLUES & CHAOS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #e0e0ff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background-image 1s ease-in-out;
+            position: relative;
+        }
+
+        /* Animated blood drips and shadows */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 20px;
+            background: linear-gradient(180deg, rgba(139,0,0,0.8), rgba(139,0,0,0));
+            animation: bloodDrip 8s infinite;
+        }
+
+        @keyframes bloodDrip {
+            0% { transform: translateY(-20px); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        /* Flickering vignette */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-shadow: inset 0 0 200px rgba(0,0,0,0.9);
+            pointer-events: none;
+            z-index: 2;
+            animation: flicker 3s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+            55% { opacity: 1; }
+            60% { opacity: 0.9; }
+        }
+
+        /* Creepy shadow figure */
+        .shadow-figure {
+            position: fixed;
+            width: 200px;
+            height: 400px;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, transparent 70%);
+            opacity: 0;
+            z-index: 3;
+            pointer-events: none;
+            animation: shadowAppear 15s infinite;
+        }
+
+        @keyframes shadowAppear {
+            0%, 90%, 100% { opacity: 0; }
+            93%, 97% { opacity: 0.7; }
+        }
+
+        /* Background themes */
+        .bg-poster {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 20, 40, 0.8)),
+                       url('infiltrix poster.webp');
+        }
+
+        .bg-black {
+            background: #000;
+        }
+
+        .bg-round1-intro {
+            background: linear-gradient(rgba(0, 10, 20, 0.8), rgba(0, 30, 60, 0.9)),
+                       url('lab_escape_room.jpg (2).jpg');
+        }
+
+        /* ROUND 1 - per-question backgrounds */
+        .bg-round1-q1 {
+            background: linear-gradient(rgba(10,10,30,0.8), rgba(20,20,50,0.9)),
+                        url('data_dashboard_orange.jpg (2).jpg');
+        }
+
+        .bg-round1-q2 {
+            background: linear-gradient(rgba(20,10,30,0.8), rgba(40,20,60,0.9)),
+                        url('matrix_green_room.jpg.jpg');
+        }
+
+        .bg-round1-q3 {
+            background: linear-gradient(rgba(30,15,10,0.8), rgba(60,30,20,0.9)),
+                        url('illusion_corridor.jpg.jpg');
+        }
+
+        .bg-round1-q4 {
+            background: linear-gradient(rgba(10,20,30,0.8), rgba(20,40,60,0.9)),
+                        url('blue_numbers_matrix.jpg.jpg');
+        }
+
+        .bg-round1-q5 {
+            background: linear-gradient(rgba(20,5,10,0.8), rgba(40,10,20,0.9)),
+                        url('laser_room.jpg.jpeg');
+        }
+
+        .bg-round1-complete {
+            background: linear-gradient(rgba(0, 20, 40, 0.8), rgba(0, 40, 80, 0.9)),
+                       url('red_darkroom.jpg.jpg');
+        }
+
+        .bg-round2-intro {
+            background: linear-gradient(rgba(40, 0, 0, 0.8), rgba(80, 0, 0, 0.9)),
+                       url('chains_red.jpg.jpeg');
+        }
+
+        /* ROUND 2 backgrounds - One image for each question */
+        .bg-round2-q1 { 
+            background: linear-gradient(rgba(30,0,20,0.8), rgba(60,0,40,0.9)), 
+                        url('cards_background.jpg.jpg'); 
+        }
+        .bg-round2-q2 { 
+            background: linear-gradient(rgba(20,10,0,0.8), rgba(40,20,0,0.9)), 
+                        url('red_door_horror.jpg (2).jpg'); 
+        }
+        .bg-round2-q3 { 
+            background: linear-gradient(rgba(0,20,10,0.8), rgba(0,40,20,0.9)), 
+                        url('blue_numbers_matrix.jpg.jpg'); 
+        }
+        .bg-round2-q4 { 
+            background: linear-gradient(rgba(20,0,30,0.8), rgba(40,0,60,0.9)), 
+                        url('illusion_corridor.jpg.jpg'); 
+        }
+        .bg-round2-q5 { 
+            background: linear-gradient(rgba(30,15,0,0.8), rgba(60,30,0,0.9)), 
+                        url('laser_room.jpg.jpeg'); 
+        }
+        .bg-round2-q6 { 
+            background: linear-gradient(rgba(10,0,20,0.8), rgba(20,0,40,0.9)), 
+                        url('red_darkroom.jpg.jpg'); 
+        }
+        .bg-round2-q7 { 
+            background: linear-gradient(rgba(0,10,30,0.8), rgba(0,20,60,0.9)), 
+                        url('matrix_green_room.jpg.jpg'); 
+        }
+
+        .bg-complete {
+            background: linear-gradient(rgba(0, 30, 60, 0.8), rgba(0, 60, 120, 0.9)),
+                       url('red_darkroom.jpg.jpg');
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .active {
+            display: block;
+        }
+
+        /* Glitch effect for titles */
+        @keyframes glitch {
+            0% { transform: translate(0); text-shadow: 0 0 10px rgba(255,0,0,0.7); }
+            20% { transform: translate(-3px, 3px); text-shadow: -3px 0 10px rgba(255,0,0,0.9); }
+            40% { transform: translate(-3px, -3px); text-shadow: 3px 0 10px rgba(255,0,0,0.9); }
+            60% { transform: translate(3px, 3px); text-shadow: -3px 0 10px rgba(255,0,0,0.9); }
+            80% { transform: translate(3px, -3px); text-shadow: 3px 0 10px rgba(255,0,0,0.9); }
+            100% { transform: translate(0); text-shadow: 0 0 10px rgba(255,0,0,0.7); }
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #ff3333;
+            text-shadow: 0 0 10px rgba(255,0,0,0.7),
+                         0 0 20px rgba(255,0,0,0.5),
+                         0 0 30px rgba(255,0,0,0.3),
+                         2px 2px 0px rgba(0,0,0,0.8);
+            font-weight: 700;
+            animation: glowRed 2s ease-in-out infinite, glitch 5s infinite;
+            position: relative;
+        }
+
+        h1:hover {
+            animation: glitch 0.2s ease-in-out, glowRed 2s ease-in-out infinite;
+        }
+
+        @keyframes glowRed {
+            0%, 100% { text-shadow: 0 0 10px rgba(255,0,0,0.7),
+                                     0 0 20px rgba(255,0,0,0.5),
+                                     0 0 30px rgba(255,0,0,0.3),
+                                     2px 2px 0px rgba(0,0,0,0.8); }
+            50% { text-shadow: 0 0 20px rgba(255,0,0,0.9),
+                               0 0 30px rgba(255,0,0,0.7),
+                               0 0 40px rgba(255,0,0,0.5),
+                               3px 3px 0px rgba(0,0,0,0.9); }
+        }
+
+        h2 { 
+            font-size: 2rem; 
+            margin-bottom: 30px; 
+            color: #cc0000; 
+            text-shadow: 0 0 5px rgba(204,0,0,0.7),
+                         2px 2px 4px rgba(0,0,0,0.9); 
+        }
+        
+        .subtitle { 
+            font-size: 1.2rem; 
+            margin-bottom: 40px; 
+            color: #999; 
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        .start-btn { 
+            background: linear-gradient(135deg, #330000, #660000); 
+            color: #ddd; 
+            border: 2px solid #440000;
+            padding: 15px 40px; 
+            font-size: 1.2rem; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            margin-top: 20px; 
+            box-shadow: 0 0 15px rgba(139,0,0,0.5),
+                        inset 0 0 10px rgba(0,0,0,0.5); 
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(139, 0, 0, 0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .start-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .start-btn:hover { 
+            transform: scale(1.05) translateY(-3px); 
+            box-shadow: 0 0 30px rgba(139,0,0,0.9),
+                        0 10px 20px rgba(0,0,0,0.5),
+                        inset 0 0 20px rgba(139,0,0,0.3); 
+            border-color: #880000;
+        }
+
+        .start-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .question-container { 
+            background: rgba(20,0,0,0.9); 
+            border-radius: 5px; 
+            padding: 30px; 
+            margin: 20px 0; 
+            box-shadow: 0 0 30px rgba(0,0,0,0.8),
+                        inset 0 0 50px rgba(139,0,0,0.2); 
+            border: 1px solid #440000; 
+            text-align: left; 
+            backdrop-filter: blur(10px);
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8B0000, #FF0000, #8B0000);
+            background-size: 200% 100%;
+            animation: bloodFlow 3s infinite;
+        }
+
+        @keyframes bloodFlow {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* Creepy scratches overlay */
+        .question-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 2px,
+                rgba(139,0,0,0.03) 2px,
+                rgba(139,0,0,0.03) 4px
+            );
+            pointer-events: none;
+        }
+        
+        .question-text { 
+            font-size: 1.3rem; 
+            line-height: 1.6; 
+            margin-bottom: 25px; 
+            color: #ccc; 
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+            animation: textFlicker 4s infinite;
+        }
+
+        @keyframes textFlicker {
+            0%, 100% { opacity: 1; }
+            98% { opacity: 1; }
+            99% { opacity: 0.7; }
+        }
+        
+        .answer-input { 
+            width: 100%; 
+            padding: 15px; 
+            background: rgba(10,0,0,0.9); 
+            border: 2px solid #440000; 
+            border-radius: 3px; 
+            color: #ddd; 
+            font-size: 1.2rem; 
+            margin-top: 10px; 
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+        }
+        
+        .answer-input:focus { 
+            outline: none; 
+            border-color: #880000; 
+            box-shadow: 0 0 15px rgba(139,0,0,0.7),
+                        inset 0 0 15px rgba(139,0,0,0.3); 
+            transform: scale(1.02);
+        }
+
+        .answer-input.shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+
+        .answer-input.success {
+            animation: successPulse 0.6s;
+            border-color: #004400;
+            box-shadow: 0 0 20px rgba(0,139,0,0.6);
+        }
+
+        @keyframes successPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(0,139,0,0.8); }
+        }
+        
+        .submit-btn { 
+            background: linear-gradient(135deg, #1a0000, #330000); 
+            color: #ccc; 
+            border: 2px solid #440000;
+            padding: 12px 30px; 
+            font-size: 1.1rem; 
+            border-radius: 3px; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            margin-top: 15px; 
+            width: 100%; 
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5),
+                        inset 0 0 10px rgba(139,0,0,0.2);
+        }
+
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(139, 0, 0, 0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .submit-btn:hover::after {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .submit-btn:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5),
+                        0 0 20px rgba(139,0,0,0.6),
+                        inset 0 0 15px rgba(139,0,0,0.3); 
+            border-color: #660000;
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .timer { 
+            font-size: 1.5rem; 
+            margin: 20px 0; 
+            color: #ff6b6b; 
+            text-shadow: 0 0 5px rgba(255,107,107,0.5); 
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            padding: 10px 20px;
+            background: rgba(255,107,107,0.1);
+            border-radius: 10px;
+            display: inline-block;
+            animation: timerPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes timerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .timer.warning {
+            animation: warningBlink 0.5s ease-in-out infinite;
+            color: #ff3333;
+        }
+
+        @keyframes warningBlink {
+            0%, 100% { opacity: 1; color: #ff3333; }
+            50% { opacity: 0.6; color: #ff6666; }
+        }
+        
+        .round-indicator { 
+            font-size: 1.2rem; 
+            margin-bottom: 10px; 
+            color: #a8d8ff; 
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(74,0,224,0.3), rgba(142,45,226,0.3));
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid rgba(168,216,255,0.3);
+            animation: roundGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes roundGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(168,216,255,0.3); }
+            50% { box-shadow: 0 0 20px rgba(168,216,255,0.5); }
+        }
+        
+        .error-overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(139,0,0,0.8); 
+            display: none; 
+            z-index: 100; 
+            pointer-events: none;
+            animation: bloodSplatter 0.8s ease-out;
+        }
+
+        @keyframes bloodSplatter {
+            0% { opacity: 0; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 0.8; transform: scale(1); }
+        }
+
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,50,0,0.5);
+            display: none;
+            z-index: 100;
+            pointer-events: none;
+        }
+        
+        .error-icon { 
+            color: #ff0000; 
+            font-size: 2rem; 
+            margin-left: 10px; 
+            display: none;
+            animation: errorPulse 0.5s ease-in-out;
+            text-shadow: 0 0 10px rgba(255,0,0,0.8);
+        }
+
+        @keyframes errorPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.3) rotate(-15deg); }
+            75% { transform: scale(1.3) rotate(15deg); }
+        }
+
+        .success-icon {
+            color: #00aa00;
+            font-size: 1.5rem;
+            margin-left: 10px;
+            display: none;
+            animation: successFade 0.6s ease-out;
+        }
+
+        @keyframes successFade {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .answer-container { 
+            display: flex; 
+            align-items: center;
+            position: relative;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(0,0,0,0.8);
+            border-radius: 3px;
+            margin: 15px 0;
+            overflow: hidden;
+            border: 1px solid #440000;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #330000, #8B0000, #330000);
+            background-size: 200% 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(139,0,0,0.8);
+            animation: bloodPulse 2s infinite;
+        }
+
+        @keyframes bloodPulse {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Question counter */
+        .question-counter {
+            font-size: 0.9rem;
+            color: #999;
+            margin-bottom: 15px;
+            text-align: center;
+            opacity: 0.8;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        @keyframes flash { 
+            0% { opacity: 0; } 
+            50% { opacity: 1; } 
+            100% { opacity: 0; } 
+        }
+        
+        .flash { 
+            animation: flash 0.5s ease; 
+        }
+        
+        @keyframes redFlash {
+            0% { background-color: rgba(139, 0, 0, 0); }
+            50% { background-color: rgba(139, 0, 0, 0.9); }
+            100% { background-color: rgba(139, 0, 0, 0); }
+        }
+        
+        .red-flash {
+            animation: redFlash 0.8s ease;
+        }
+        
+        .game-complete { 
+            font-size: 2rem; 
+            color: #6ce5ff; 
+            margin: 30px 0; 
+            text-shadow: 0 0 10px rgba(108,229,255,0.7); 
+        }
+        
+        .final-time { 
+            font-size: 1.5rem; 
+            margin: 20px 0; 
+            color: #a8d8ff; 
+        }
+        
+        .restart-btn { 
+            background: linear-gradient(135deg, #330000, #660000); 
+            color: #ddd; 
+            border: 2px solid #440000;
+            padding: 15px 40px; 
+            font-size: 1.2rem; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            margin-top: 20px; 
+            box-shadow: 0 0 15px rgba(139,0,0,0.5),
+                        inset 0 0 10px rgba(0,0,0,0.5); 
+        }
+        
+        .restart-btn:hover { 
+            transform: scale(1.05); 
+            box-shadow: 0 0 30px rgba(139,0,0,0.9),
+                        inset 0 0 15px rgba(139,0,0,0.3); 
+            border-color: #880000;
+        }
+        
+        .time-warning { 
+            color: #ff9e6b; 
+            font-size: 1.1rem; 
+            margin-top: 10px; 
+        }
+        
+        .audio-notice { 
+            font-size: 0.9rem; 
+            color: #ff9e6b; 
+            margin-top: 10px; 
+            font-style: italic; 
+        }
+        
+        .volume-control { 
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            z-index: 1000; 
+        }
+        
+        .volume-btn { 
+            background: rgba(20,20,50,0.8); 
+            border: none; 
+            color: #6ce5ff; 
+            padding: 10px; 
+            border-radius: 50%; 
+            cursor: pointer; 
+            font-size: 1.2rem; 
+            width: 40px; 
+            height: 40px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: all 0.3s ease; 
+        }
+        
+        .volume-btn:hover { 
+            background: rgba(30,30,70,0.9); 
+            transform: scale(1.1); 
+        }
+
+        /* Poster styling */
+        .poster-content {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 700px;
+            margin: 0 auto;
+            border: 2px solid #6ce5ff;
+            box-shadow: 0 0 20px rgba(108, 229, 255, 0.5);
+        }
+        
+        .school-name {
+            font-size: 2.5rem;
+            color: #ff3333;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255,0,0,0.7),
+                         2px 2px 4px rgba(0,0,0,0.9);
+        }
+        
+        .school-subtitle {
+            font-size: 1.2rem;
+            color: #999;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        .project-title {
+            font-size: 1.8rem;
+            color: #cc0000;
+            margin: 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        
+        .game-title {
+            font-size: 3.5rem;
+            color: #ff0000;
+            margin: 30px 0;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.9),
+                         0 0 30px rgba(255, 0, 0, 0.5),
+                         3px 3px 6px rgba(0,0,0,0.9);
+            animation: glowRed 2s ease-in-out infinite;
+        }
+        
+        .powered-by {
+            font-size: 1rem;
+            color: #777;
+            margin-top: 40px;
+            font-style: italic;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 1.5rem; }
+            .question-text { font-size: 1.1rem; }
+            .volume-control { top: 10px; right: 10px; }
+            .school-name { font-size: 2rem; }
+            .game-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body class="bg-poster">
+    <!-- Blood drip particles and shadow figures -->
+    <div class="particles" id="particles"></div>
+    <div class="shadow-figure" id="shadow1" style="left: -200px; top: 20%;"></div>
+    <div class="shadow-figure" id="shadow2" style="right: -200px; top: 60%;"></div>
+
+    <div class="container">
+        <!-- Poster Screen -->
+        <div id="poster-screen" class="screen active">
+            <div class="poster-content">
+                <div class="school-name">ISB&M</div>
+                <div class="school-subtitle">International School of Business & Media</div>
+                <div class="school-subtitle">Inter-active Media | Studies | 1</div>
+                
+                <hr style="margin: 30px 0; border: 1px solid #6ce5ff;">
+                
+                <div class="project-title">B.L.I.T.Z</div>
+                <div class="school-subtitle">Business/Technology Innovation Project</div>
+                <div class="school-subtitle">Industry Display Business Text</div>
+                
+                <div class="school-subtitle" style="margin-top: 30px;">Presents</div>
+                
+                <div class="game-title">INFILTRIX</div>
+                <div class="school-subtitle" style="font-size: 1.5rem;">CODE, CLUES & CHAOS</div>
+                
+                <div class="powered-by">Powered by: [myslog]</div>
+                
+                <button id="poster-continue-btn" class="start-btn">CONTINUE</button>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <h1>INFILTRIX</h1>
+            <p class="subtitle">A Cyber Mystery Adventure</p>
+            <p class="subtitle">Click or Press Spacebar to Start</p>
+            <p class="audio-notice" id="audio-notice">Audio will start automatically when you begin</p>
+            <button id="start-btn" class="start-btn">BEGIN INVESTIGATION</button>
+        </div>
+
+        <!-- Round 1 Start Screen -->
+        <div id="round1-start-screen" class="screen">
+            <h1>ROUND 1</h1>
+            <p class="subtitle">Time Limit: 15 Minutes</p>
+            <p class="subtitle">Click or Press Spacebar to Start Round 1</p>
+            <button id="round1-start-btn" class="start-btn">START ROUND 1</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="round-indicator" id="round-indicator">ROUND 1</div>
+            <div class="timer" id="timer">15:00</div>
+            <div class="time-warning" id="time-warning"></div>
+
+            <div class="question-counter" id="question-counter">Question 1 of 5</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-text" id="question-text"></div>
+
+                <div class="answer-container">
+                    <input type="text" id="answer-input" class="answer-input" placeholder="Enter your answer...">
+                    <span id="error-icon" class="error-icon">✗</span>
+                    <span id="success-icon" class="success-icon">✓</span>
+                </div>
+
+                <button id="submit-btn" class="submit-btn">SUBMIT ANSWER</button>
+            </div>
+        </div>
+
+        <!-- Round 1 Complete Screen -->
+        <div id="round1-complete-screen" class="screen">
+            <h1>ROUND 1 COMPLETE</h1>
+            <p class="subtitle">You've completed the first phase of the investigation</p>
+            <p class="subtitle">Click or Press Spacebar to Begin Round 2</p>
+            <button id="round2-start-btn" class="start-btn">START ROUND 2</button>
+        </div>
+
+        <!-- Round 2 Start Screen -->
+        <div id="round2-start-screen" class="screen">
+            <h1>ROUND 2</h1>
+            <p class="subtitle">Time Limit: 25 Minutes</p>
+            <p class="subtitle">Click or Press Spacebar to Start Round 2</p>
+            <button id="round2-begin-btn" class="start-btn">START ROUND 2</button>
+        </div>
+
+        <!-- Game Complete Screen -->
+        <div id="complete-screen" class="screen">
+            <h1>INFILTRIX</h1>
+            <div class="game-complete">INVESTIGATION COMPLETE</div>
+            <p class="final-time" id="final-time">Total Time: 00:00</p>
+            <p class="subtitle">You've solved the mystery and secured the system.</p>
+            <button id="restart-btn" class="restart-btn">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <!-- Error Overlay -->
+    <div id="error-overlay" class="error-overlay"></div>
+
+    <!-- Success Overlay -->
+    <div id="success-overlay" class="success-overlay"></div>
+
+    <!-- Volume Control -->
+    <div class="volume-control">
+        <button id="volume-btn" class="volume-btn">🔊</button>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="background-music" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_d17113f143.mp3?filename=dark-ambient-horror-136100.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="error-sound" preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2021/10/25/audio_0d0d8a97c3.mp3?filename=error-126627.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="success-sound" preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5bdc844f9a.mp3?filename=success-1-6297.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="time-warning-sound" preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5bdc844f9a.mp3?filename=success-1-6297.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Game state
+        const gameState = {
+            currentScreen: 'poster',
+            currentRound: 1,
+            currentQuestion: 0,
+            startTime: null,
+            timerInterval: null,
+            timeElapsed: 0,
+            roundTimeLimit: 900, // 15 minutes in seconds for Round 1
+            timeWarningPlayed: false,
+            audioEnabled: true,
+            musicVolume: 0.6
+        };
+
+        // Questions data
+        const questions = [
+            // Round 1 Questions
+            {
+                round: 1,
+                text: "Q1 — 'The Thief's Login Pattern'<br><br>You examine the company's security logs and notice something unusual. The thief always logged in at times that look the same forward and backward on a 24-hour digital clock. The log shows these mirrored times: 01:10 12:21 20:02 22:22 But one palindromic time is missing. 'Add the missing mirror-time,' the system prompt says.<br><br>👉 What is the missing palindromic time (in 24-hour format)?",
+                answer: "03:30",
+                acceptableAnswers: ["03:30", "3:30", "0330", "330"],
+                background: "bg-round1-q1"
+            },
+            {
+                round: 1,
+                text: "Q2 — 'The Suspicious Employee's ID'<br><br>You're reviewing employee records and find a pattern. Each employee has a unique ID number. The records show: ID 7: Works in Accounting, ID 12: Works in IT, ID 19: Works in Security. The thief's ID is the next number in this sequence. What is the thief's ID number?",
+                answer: "13",
+                acceptableAnswers: ["13", "THIRTEEN"],
+                background: "bg-round1-q2"
+            },
+            {
+                round: 1,
+                text: "Q3 — 'The Encryption Cabinet'<br><br>You find a cabinet with multiple compartments labeled A through E. Each compartment contains encrypted data. The pattern is: Compartment B has twice the data of A, C has three times A, D has four times A. If compartment E has 50 files, which compartment has the master encryption key?",
+                answer: "A",
+                acceptableAnswers: ["A", "a", "COMPARTMENT A"],
+                background: "bg-round1-q3"
+            },
+            {
+                round: 1,
+                text: "Q4 — 'The Hallway Shadows'<br><br>In the security footage, you notice the thief's shadow creates distinct patterns. At 3 PM, the shadow points North. At 6 PM, it points East. At 9 PM, it points South. Where does it point at midnight?",
+                answer: "NORTH",
+                acceptableAnswers: ["NORTH", "N", "north"],
+                background: "bg-round1-q4"
+            },
+            {
+                round: 1,
+                text: "Q5 — 'The Firewall's Secret Word'<br><br>The firewall log shows a repeated pattern of words: 'ACCESS', 'DENIED', 'GRANTED', 'CLUE'. The thief used one of these words as a backdoor password. Which word appears most frequently in the anomalous entries?",
+                answer: "CLUE",
+                acceptableAnswers: ["CLUE", "clue"],
+                background: "bg-round1-q5"
+            },
+            // Round 2 Questions
+            {
+                round: 2,
+                text: "🩸 Q1 — 'The Four Voices' (Poem)<br><br><strong>⚠️ Answer ONLY in numbers — do NOT write the names.</strong><br><br>Scratched into a rotting wooden gate:<br>'Four voices guard the buried key,<br>One speaks truth reluctantly,<br>One lies with poison in his breath,<br>One copies echoes of the dead,<br>One stays silent endlessly.<br>Arrange them from still…<br>to loudest plea.'<br><br><strong>Voices (NUMBERED):</strong><br>1. The Truth-Teller<br>2. The Liar<br>3. The Echo<br>4. The Silent One",
+                answer: "4 → 1 → 2 → 3",
+                acceptableAnswers: [
+                    "4 → 1 → 2 → 3",
+                    "4→1→2→3",
+                    "4 1 2 3",
+                    "4,1,2,3",
+                    "4 - 1 - 2 - 3",
+                    "4-1-2-3",
+                    "4, 1, 2, 3",
+                    "4 > 1 > 2 > 3",
+                    "4>1>2>3",
+                    "4123"
+                ],
+                background: "bg-round2-q1"
+            },
+            {
+                round: 2,
+                text: "Q2 — 'The Hidden Creature'<br><br>Sentence: WHEN NIGHT FALLS FEAR FOLLOWS<br><br>The riddle says:<br>'Find the creature inside the sentence…<br>its letters appear in the correct order.'<br><br>This means you must look for the letters of a creature hidden inside the sentence, but the letters must appear in order — not jumbled.<br><br>Scan the sentence carefully.<br><br>What creature is hidden in the sentence?",
+                answer: "OWL",
+                acceptableAnswers: ["OWL", "owl", "Owl"],
+                background: "bg-round2-q2"
+            },
+            {
+                round: 2,
+                text: "Q3 — 'The Tiled Warning'<br><br>You enter a small alcove. The floor is tiled with old ceramic numbers, each tile cracked and dust-filled. A note taped to the wall reads:<br>'Three tiles glow when the light dies:<br>19 – 1 – 6 – 5<br>Step on them in order, and speak the thing they spell.<br>The thief left it where he feared to hide.'<br><br>The tiles correspond to letters using A=1, B=2, … Z=26.<br>Read off the letters and speak the hidden word.",
+                answer: "SAFE",
+                acceptableAnswers: ["SAFE", "safe"],
+                background: "bg-round2-q3"
+            },
+            {
+                round: 2,
+                text: "🩸 Q4 — 'The Vanishing Paths' (Directional)<br><br>Six torches burn on six tunnel paths.<br>As soon as you step forward, three torches blow out at once:<br>• North<br>• East<br>• North-East<br><br>A whisper crawls along the stone:<br>'Walk the path OPPOSITE the ones that died.'<br><br>The darkened paths form a cluster on the East side.<br>The opposite of East/North-East cluster is South-West.<br><br>👉 Which direction should you go?",
+                answer: "SOUTH-WEST",
+                acceptableAnswers: ["SOUTH-WEST", "SOUTHWEST", "SW", "south-west", "southwest", "SOUTH WEST", "south west", "South West", "South-West"],
+                background: "bg-round2-q4"
+            },
+            {
+                round: 2,
+                text: "Q5 — 'The Seams of the Small'<br><br>The room is suffocatingly still.<br>Dust hangs in the air like ash.<br>On the desk lies an ancient receipt, folded and refolded until the paper feels like brittle skin.<br><br>Its ink has nearly vanished — only hair-thin scratches remain, darting across the surface like insect legs.<br><br>A single line is carved into the desk itself, the grooves deep enough to draw blood:<br>'He writes where eyes cannot go.<br>The truth is there, but too small for the living.<br>Enlarge the quiet things,<br>and you will hear his whisper.'<br><br>You lean closer.<br>The scratches aren't random — they have rhythm.<br>Spacing.<br>Direction.<br>But the marks are too fine for bare sight.<br><br>You sense the thief mocking you from the shadows.<br>The air shifts, urging you.<br>Something in this room must make the unseen visible.<br><br>What object must you bring to the page to reveal the hidden message carved into its fibers?",
+                answer: "MAGNIFYING GLASS",
+                acceptableAnswers: ["MAGNIFYING GLASS", "MAGNIFIER", "LENS", "magnifying glass", "magnifier", "lens"],
+                background: "bg-round2-q5"
+            },
+            {
+                round: 2,
+                text: "Q6 — 'A Whisper Between Walls'<br><br>A recorder plays a slow whispered poem; the words appear scarred on the plaster:<br>'Still as the grave when no one prays,<br>In that hollow the secret stays.<br>Listen not for sound or tone,<br>Every echo of breath is gone.<br>No voice answers, no bell rings—<br>Choose this cloak that quiet brings.'<br><br>Name what the poem asks you to wear to pass — a single, seven-letter word.",
+                answer: "SILENCE",
+                acceptableAnswers: ["SILENCE", "silence"],
+                background: "bg-round2-q6"
+            },
+            {
+                round: 2,
+                text: "🩸 Q7 — 'The Vault's Call'<br><br>You reach the final stone archway.<br>Symbols crawl across the surface like insects.<br>Suddenly, they rearrange into a riddle:<br><br>'Choose the path that carries life,<br>but never keeps a single footprint.'<br><br>Think carefully about what can carry living things, support movement, yet leave no trace of those who pass through it.<br><br>What is the answer?",
+                answer: "AIR",
+                acceptableAnswers: ["AIR", "air", "Air", "SKY", "sky", "Sky", "WATER", "water", "Water"],
+                background: "bg-round2-q7"
+            }
+        ];
+
+        // DOM Elements
+        const posterScreen = document.getElementById('poster-screen');
+        const startScreen = document.getElementById('start-screen');
+        const round1StartScreen = document.getElementById('round1-start-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const round1CompleteScreen = document.getElementById('round1-complete-screen');
+        const round2StartScreen = document.getElementById('round2-start-screen');
+        const completeScreen = document.getElementById('complete-screen');
+        const body = document.body;
+        
+        const posterContinueBtn = document.getElementById('poster-continue-btn');
+        const startBtn = document.getElementById('start-btn');
+        const round1StartBtn = document.getElementById('round1-start-btn');
+        const round2StartBtn = document.getElementById('round2-start-btn');
+        const round2BeginBtn = document.getElementById('round2-begin-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const volumeBtn = document.getElementById('volume-btn');
+        
+        const questionText = document.getElementById('question-text');
+        const answerInput = document.getElementById('answer-input');
+        const submitBtn = document.getElementById('submit-btn');
+        const timerElement = document.getElementById('timer');
+        const roundIndicator = document.getElementById('round-indicator');
+        const errorOverlay = document.getElementById('error-overlay');
+        const successOverlay = document.getElementById('success-overlay');
+        const errorIcon = document.getElementById('error-icon');
+        const successIcon = document.getElementById('success-icon');
+        const finalTime = document.getElementById('final-time');
+        const timeWarning = document.getElementById('time-warning');
+        const audioNotice = document.getElementById('audio-notice');
+        const questionCounter = document.getElementById('question-counter');
+        const progressBar = document.getElementById('progress-bar');
+
+        // Audio Elements
+        const backgroundMusic = document.getElementById('background-music');
+        const errorSound = document.getElementById('error-sound');
+        const successSound = document.getElementById('success-sound');
+        const timeWarningSound = document.getElementById('time-warning-sound');
+
+        class AudioManager {
+            constructor() { 
+                this.isPlaying = false; 
+                this.volume = 0.6; 
+            }
+            
+            initialize() { 
+                try { 
+                    backgroundMusic.volume = this.volume; 
+                    errorSound.volume = 1.0; 
+                    successSound.volume = 0.7; 
+                    timeWarningSound.volume = 0.8; 
+                    audioNotice.textContent = "Audio system ready!"; 
+                    return true;
+                } catch(e) {
+                    audioNotice.textContent = "Audio system ready"; 
+                    return true;
+                } 
+            }
+            
+            playBackgroundMusic() { 
+                if(!gameState.audioEnabled) return; 
+                try { 
+                    backgroundMusic.currentTime = 0; 
+                    backgroundMusic.volume = this.volume; 
+                    const p = backgroundMusic.play(); 
+                    if(p !== undefined) { 
+                        p.then(() => {
+                            this.isPlaying = true;
+                        }).catch(e => { 
+                            audioNotice.textContent = "Click the game screen to start music"; 
+                        }); 
+                    } 
+                } catch(e) {} 
+            }
+            
+            stopBackgroundMusic() { 
+                backgroundMusic.pause(); 
+                backgroundMusic.currentTime = 0; 
+                this.isPlaying = false; 
+            }
+            
+            playErrorSound() { 
+                if(!gameState.audioEnabled) return; 
+                try { 
+                    errorSound.pause(); 
+                    errorSound.currentTime = 0; 
+                    errorSound.volume = 1.0;
+                    const playPromise = errorSound.play();
+                    if (playPromise !== undefined) {
+                        playPromise.catch(e => {
+                            console.log("Error sound failed:", e);
+                        });
+                    }
+                } catch(e) {
+                    console.log("Error playing error sound:", e);
+                } 
+            }
+            
+            playSuccessSound() { 
+                if(!gameState.audioEnabled) return; 
+                try { 
+                    successSound.pause();
+                    successSound.currentTime = 0;
+                    successSound.volume = 0.8;
+                    const playPromise = successSound.play();
+                    if (playPromise !== undefined) {
+                        playPromise.catch(e => {
+                            console.log("Success sound failed:", e);
+                        });
+                    }
+                } catch(e) {
+                    console.log("Error playing success sound:", e);
+                } 
+            }
+            
+            playTimeWarningSound() { 
+                if(!gameState.audioEnabled) return; 
+                try { 
+                    timeWarningSound.currentTime = 0; 
+                    timeWarningSound.play().catch(() => {}); 
+                } catch(e) {} 
+            }
+            
+            toggleMute() { 
+                gameState.audioEnabled = !gameState.audioEnabled; 
+                if(gameState.audioEnabled) { 
+                    volumeBtn.textContent = "🔊"; 
+                    backgroundMusic.volume = this.volume; 
+                    if(!this.isPlaying) this.playBackgroundMusic(); 
+                } else { 
+                    volumeBtn.textContent = "🔇"; 
+                    backgroundMusic.volume = 0; 
+                    this.stopBackgroundMusic(); 
+                } 
+            }
+        }
+
+        const audioManager = new AudioManager();
+
+        // Event Listeners
+        posterContinueBtn.addEventListener('click', showStartScreen);
+        startBtn.addEventListener('click', startRound1);
+        round1StartBtn.addEventListener('click', startGame);
+        round2StartBtn.addEventListener('click', showRound2Start);
+        round2BeginBtn.addEventListener('click', startRound2);
+        restartBtn.addEventListener('click', restartGame);
+        volumeBtn.addEventListener('click', () => audioManager.toggleMute());
+        submitBtn.addEventListener('click', checkAnswer);
+        answerInput.addEventListener('keypress', function(e) { 
+            if (e.key === 'Enter') { 
+                checkAnswer(); 
+            } 
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.code === 'Space') {
+                if (gameState.currentScreen === 'poster') {
+                    showStartScreen();
+                } else if (gameState.currentScreen === 'start') {
+                    startRound1();
+                } else if (gameState.currentScreen === 'round1-start') {
+                    startGame();
+                } else if (gameState.currentScreen === 'round1-complete') {
+                    showRound2Start();
+                } else if (gameState.currentScreen === 'round2-start') {
+                    startRound2();
+                }
+            }
+        });
+
+        audioManager.initialize();
+
+        // Create blood drip particles and shadow effects
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 5 + 6) + 's';
+                particle.style.height = (Math.random() * 30 + 20) + 'px';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Animate shadow figures
+        function animateShadows() {
+            const shadow1 = document.getElementById('shadow1');
+            const shadow2 = document.getElementById('shadow2');
+            
+            setInterval(() => {
+                const randomSide = Math.random() > 0.5;
+                const shadow = randomSide ? shadow1 : shadow2;
+                const startPos = randomSide ? '-200px' : 'calc(100% + 200px)';
+                const endPos = randomSide ? '100px' : 'calc(100% - 100px)';
+                
+                shadow.style.left = startPos;
+                shadow.style.top = Math.random() * 70 + '%';
+                
+                setTimeout(() => {
+                    shadow.style.transition = 'left 2s ease-out, opacity 2s';
+                    shadow.style.left = endPos;
+                    shadow.style.opacity = '0.7';
+                }, 100);
+                
+                setTimeout(() => {
+                    shadow.style.opacity = '0';
+                }, 2000);
+            }, 15000);
+        }
+
+        createParticles();
+        animateShadows();
+
+        function updateBackground(screen, questionIndex = -1) {
+            body.className = '';
+            if (questionIndex >= 0 && questions[questionIndex]) {
+                body.classList.add(questions[questionIndex].background);
+            } else {
+                switch(screen) {
+                    case 'poster': body.classList.add('bg-poster'); break;
+                    case 'start': body.classList.add('bg-black'); break;
+                    case 'round1-start': body.classList.add('bg-round1-intro'); break;
+                    case 'round1-complete': body.classList.add('bg-round1-complete'); break;
+                    case 'round2-start': body.classList.add('bg-round2-intro'); break;
+                    case 'complete': body.classList.add('bg-complete'); break;
+                    default: body.classList.add('bg-poster');
+                }
+            }
+        }
+
+        function showStartScreen() {
+            gameState.currentScreen = 'start';
+            posterScreen.classList.remove('active');
+            startScreen.classList.add('active');
+            updateBackground('start');
+        }
+
+        function startRound1() { 
+            gameState.currentScreen = 'round1-start'; 
+            startScreen.classList.remove('active'); 
+            round1StartScreen.classList.add('active'); 
+            updateBackground('round1-start'); 
+        }
+
+        function startGame() {
+            gameState.currentScreen = 'game';
+            gameState.currentRound = 1;
+            gameState.currentQuestion = 0;
+            gameState.startTime = new Date();
+            gameState.roundTimeLimit = 900;
+            gameState.timeWarningPlayed = false;
+            clearInterval(gameState.timerInterval);
+            gameState.timerInterval = setInterval(updateTimer, 1000);
+            showQuestion();
+            round1StartScreen.classList.remove('active');
+            gameScreen.classList.add('active');
+            roundIndicator.textContent = `ROUND ${gameState.currentRound}`;
+            timerElement.textContent = "15:00";
+            timeWarning.textContent = "";
+            audioManager.playBackgroundMusic();
+        }
+
+        function showRound2Start() { 
+            gameState.currentScreen = 'round2-start'; 
+            round1CompleteScreen.classList.remove('active'); 
+            round2StartScreen.classList.add('active'); 
+            updateBackground('round2-start'); 
+        }
+
+        function startRound2() {
+            gameState.currentScreen = 'game';
+            gameState.currentRound = 2;
+            gameState.currentQuestion = 5; // Start at first Round 2 question
+            gameState.startTime = new Date();
+            gameState.roundTimeLimit = 1500;
+            gameState.timeWarningPlayed = false;
+            clearInterval(gameState.timerInterval);
+            gameState.timerInterval = setInterval(updateTimer, 1000);
+            showQuestion();
+            round2StartScreen.classList.remove('active');
+            gameScreen.classList.add('active');
+            roundIndicator.textContent = `ROUND ${gameState.currentRound}`;
+            timerElement.textContent = "25:00";
+            timeWarning.textContent = "";
+            audioManager.playBackgroundMusic();
+        }
+
+        function showQuestion() {
+            const question = questions[gameState.currentQuestion];
+            questionText.innerHTML = question.text;
+            answerInput.value = '';
+            errorIcon.style.display = 'none';
+            successIcon.style.display = 'none';
+            answerInput.focus();
+            updateBackground('game', gameState.currentQuestion);
+            
+            // Update question counter and progress bar
+            const totalQuestionsInRound = questions.filter(q => q.round === gameState.currentRound).length;
+            const currentQuestionInRound = gameState.currentRound === 1 ? 
+                gameState.currentQuestion + 1 : 
+                gameState.currentQuestion - 4;
+            
+            questionCounter.textContent = `Question ${currentQuestionInRound} of ${totalQuestionsInRound}`;
+            const progressPercentage = (currentQuestionInRound / totalQuestionsInRound) * 100;
+            progressBar.style.width = progressPercentage + '%';
+        }
+
+        function checkAnswer() {
+            const userAnswer = answerInput.value.trim();
+            const question = questions[gameState.currentQuestion];
+            let isCorrect = false;
+            
+            console.log("User answer:", userAnswer);
+            console.log("Expected answers:", question.acceptableAnswers);
+            
+            if (question.acceptableAnswers) {
+                // More flexible answer checking - normalize spaces and case
+                const normalizedUserAnswer = userAnswer.toUpperCase().replace(/\s+/g, ' ').trim();
+                isCorrect = question.acceptableAnswers.some(correctAnswer => 
+                    normalizedUserAnswer === correctAnswer.toUpperCase().replace(/\s+/g, ' ').trim()
+                );
+            } else {
+                isCorrect = userAnswer.toUpperCase() === question.answer.toUpperCase();
+            }
+            
+            console.log("Is correct:", isCorrect);
+            
+            if (isCorrect) {
+                // Success effects
+                successIcon.style.display = 'inline';
+                successOverlay.style.display = 'block';
+                answerInput.classList.add('success');
+                audioManager.playSuccessSound();
+                
+                setTimeout(() => {
+                    successOverlay.style.display = 'none';
+                    successIcon.style.display = 'none';
+                    answerInput.classList.remove('success');
+                    
+                    gameState.currentQuestion++;
+                    if (gameState.currentQuestion < questions.length && questions[gameState.currentQuestion].round === gameState.currentRound) {
+                        showQuestion();
+                    } else {
+                        if (gameState.currentRound === 1) endRound1(); else endGame();
+                    }
+                }, 800);
+            } else {
+                // Enhanced error effects with sound and shake
+                errorIcon.style.display = 'inline';
+                errorOverlay.style.display = 'block';
+                answerInput.classList.add('shake');
+                
+                // Play error sound
+                audioManager.playErrorSound();
+                
+                // Add red flash effect to the entire body
+                body.classList.add('red-flash');
+                
+                setTimeout(() => { 
+                    errorOverlay.style.display = 'none'; 
+                    body.classList.remove('red-flash');
+                    answerInput.classList.remove('shake');
+                    setTimeout(() => {
+                        errorIcon.style.display = 'none';
+                    }, 300);
+                }, 800);
+                
+                answerInput.value = '';
+                answerInput.focus();
+            }
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            const elapsed = Math.floor((now - gameState.startTime) / 1000);
+            const timeRemaining = gameState.roundTimeLimit - elapsed;
+            
+            if (timeRemaining <= 0) {
+                clearInterval(gameState.timerInterval);
+                if (gameState.currentRound === 1) endRound1(); else endGame();
+                return;
+            }
+            
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Add warning class when time is low
+            if (timeRemaining <= 60) {
+                timerElement.classList.add('warning');
+            }
+            
+            if (timeRemaining <= 60 && !gameState.timeWarningPlayed) {
+                timeWarning.textContent = "⚠️ Time is running out!";
+                audioManager.playTimeWarningSound();
+                gameState.timeWarningPlayed = true;
+            }
+        }
+
+        function endRound1() { 
+            clearInterval(gameState.timerInterval); 
+            gameState.currentScreen = 'round1-complete'; 
+            gameScreen.classList.remove('active'); 
+            round1CompleteScreen.classList.add('active'); 
+            updateBackground('round1-complete'); 
+        }
+
+        function endGame() { 
+            clearInterval(gameState.timerInterval); 
+            finalTime.textContent = `Total Time: 00:00`; 
+            gameState.currentScreen = 'complete'; 
+            gameScreen.classList.remove('active'); 
+            completeScreen.classList.add('active'); 
+            updateBackground('complete'); 
+            audioManager.stopBackgroundMusic(); 
+        }
+
+        function restartGame() { 
+            gameState.currentScreen = 'poster'; 
+            completeScreen.classList.remove('active'); 
+            posterScreen.classList.add('active'); 
+            updateBackground('poster'); 
+            audioManager.playBackgroundMusic(); 
+        }
+
+        gameScreen.addEventListener('click', function() { 
+            if (!audioManager.isPlaying && gameState.audioEnabled) { 
+                audioManager.playBackgroundMusic(); 
+            } 
+        });
+    </script>
+</body>
+</html>
+
+
+
+
